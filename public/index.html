@@ -357,7 +357,8 @@ window.SITE = {
   mensagens: {
     agendar: "Olá! Encontrei seu site e gostaria de agendar uma consulta.",
     urgencia: "Olá! Preciso de atendimento odontológico de urgência. Poderia me orientar sobre a disponibilidade?",
-    tratamento: "Olá! Encontrei seu site e gostaria de agendar uma consulta sobre {t}."
+    tratamento: "Olá! Encontrei seu site e gostaria de agendar uma consulta sobre {t}.",
+    doutora: "Olá! Gostaria de agendar um horário com a {d}."
   },
   doutoras: [
     { nome: "Dra. Fernanda Berres", papel: "Cirurgiã-dentista · Sócia-proprietária", cro: null, foto: "fer",
@@ -611,7 +612,7 @@ $("#docs").innerHTML = S.doutoras.map((d, i) => `
       <p data-reveal>${esc(d.texto)}</p>
       <ul class="areas" data-reveal>${d.areas.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
       <div class="acts" data-reveal>
-        <a class="btn line" href="${wa(S.mensagens.agendar)}" target="_blank" rel="noopener">Agendar uma avaliação</a>
+        <a class="btn line" href="${wa(S.mensagens.doutora.replace("{d}", d.nome))}" target="_blank" rel="noopener">Agendar uma avaliação</a>
         ${d.instagram ? `<a class="tlink" href="${igUrl(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>` : ""}
       </div>
     </div>
